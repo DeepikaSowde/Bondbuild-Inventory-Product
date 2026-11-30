@@ -11,18 +11,11 @@ import { netAmount, gstAmount, grossAmount } from "../lib/gst";
 import ExcelJS from "exceljs";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
+import { formatPdfDate, pdfToday } from "../lib/pdfDate";
 
 const money = (n) => "S$ " + (Number(n) || 0).toFixed(2);
-// Display dates as dd/mm/yyyy (project-wide format). Free text passes through.
-const dt = (v) => {
-  if (!v) return "";
-  const s = String(v);
-  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
-  const d = new Date(s);
-  if (isNaN(d.getTime())) return s;
-  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
-};
+// Display dates as dd/mm/yyyy — shared formatter for every document (lib/pdfDate.js).
+const dt = formatPdfDate;
 // ISO for filenames only (slashes are illegal in filenames).
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -88,7 +81,7 @@ export default function ProcurementExport({ includePRs = true }) {
         // Subtitle / date row
         ws.mergeCells(`A2:${lastCol}2`);
         const s = ws.getCell("A2");
-        s.value = `Bond Build SG · Generated ${today()}`;
+        s.value = `Bond Build SG · Generated ${pdfToday()}`;
         s.font = { size: 10, color: { argb: "FF6B7280" } };
         // row 3 left blank as spacer
 
@@ -163,7 +156,7 @@ export default function ProcurementExport({ includePRs = true }) {
       doc.setFontSize(10); doc.setFont(undefined, "normal");
       doc.setTextColor(120);
       doc.text("Bond Build SG · InventoryOpz", 40, 56);
-      doc.text(`Generated: ${today()}`, pageW - 40, 56, { align: "right" });
+      doc.text(`Generated: ${pdfToday()}`, pageW - 40, 56, { align: "right" });
       doc.setTextColor(0);
 
       // PR table (omitted for roles without PR access — see loadData)
