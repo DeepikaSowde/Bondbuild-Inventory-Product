@@ -533,24 +533,52 @@ function PRForm({ user, suppliers, editPR, perms = {}, notify, onClose, onSaved 
   };
 
   // ── Stock allocations (one visual item -> many pallets) ──
-  // Add a pallet as a new allocation, pre-filled with what it can cover.
+  // Is pallet `a` (an allocation) the same catalogue item as `label`? Compared by the
+  // item's label, the same key getStockInfo uses to group an item's locations.
+  const allocIsItem = (a, label) => {
+    const inv = stockList.find((r) => String(r.id) === String(a.inventory_id));
+    return !!inv && stockLabelOf(inv).toLowerCase() === String(label).toLowerCase();
+  };
+  // Add a pallet as an allocation, pre-filled with what it can cover. The latest pick
+  // always wins: picking a DIFFERENT item replaces the line's description, code and
+  // pallets (a line is one material — mixing two would raise the wrong Stock PO);
+  // picking another pallet of the SAME item adds it alongside the ones already there.
   const addAllocation = (i, s) => setForm((f) => ({
     ...f,
     items: f.items.map((it, x) => {
       if (x !== i) return it;
-      if ((it.allocations || []).some((a) => String(a.inventory_id) === String(s.id))) return it; // no duplicate pallet
+      const allocs = it.allocations || [];
+      if (allocs.some((a) => String(a.inventory_id) === String(s.id))) return it; // no duplicate pallet
+      const label = stockLabelOf(s);
+      const sameItem = allocs.length > 0 && allocs.every((a) => allocIsItem(a, label));
+      const kept = sameItem ? allocs : [];
       const total = Number(it.qty) || 0;
       const avail = availOf(s);
-      const remaining = Math.max(0, total - stockSumOf(it));
+      const remaining = Math.max(0, total - stockSumOf({ allocations: kept }));
       const qty = total > 0 ? Math.min(avail, remaining) : 0;
       return {
         ...it,
-        profile_code: it.profile_code || s.item_code || "",
-        description: it.description || [s.profile_name, s.size].filter(Boolean).join(" "),
+        profile_code: sameItem ? (it.profile_code || s.item_code || "") : (s.item_code || ""),
+        description: sameItem ? (it.description || label) : label,
         allocations: [
-          ...(it.allocations || []),
+          ...kept,
           { inventory_id: s.id, stock_location: s.location_code || "", available_stock_qty: String(avail), stock_qty: String(qty) },
         ],
+      };
+    }),
+  }));
+  // A stock item picked from the Description suggestions: set the description and
+  // code to it, and drop any pallets of a different item already on the line.
+  const pickSuggestion = (i, s) => setForm((f) => ({
+    ...f,
+    items: f.items.map((it, x) => {
+      if (x !== i) return it;
+      const label = stockLabelOf(s);
+      return {
+        ...it,
+        description: label,
+        profile_code: s.item_code || "",
+        allocations: (it.allocations || []).filter((a) => allocIsItem(a, label)),
       };
     }),
   }));
@@ -864,7 +892,7 @@ function PRForm({ user, suppliers, editPR, perms = {}, notify, onClose, onSaved 
                           return (
                             <button key={s.id} type="button"
                               className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12px] hover:bg-[#EEF2FF] first:rounded-t-lg last:rounded-b-lg"
-                              onMouseDown={() => { setItem(i, "description", label); setDescSuggest({ idx: -1, list: [] }); }}
+                              onMouseDown={() => { pickSuggestion(i, s); setDescSuggest({ idx: -1, list: [] }); }}
                             >
                               <span className="shrink-0 font-mono text-[10px] text-[#6366F1]">{s.item_code}</span>
                               <span className="text-[#374151]">{label}</span>
