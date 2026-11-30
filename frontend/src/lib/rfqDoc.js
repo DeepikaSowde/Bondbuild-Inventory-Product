@@ -10,6 +10,7 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { enableCjk, cjkCell } from "./pdfCjk";
+import { formatPdfDate, pdfToday } from "./pdfDate";
 import ExcelJS from "exceljs";
 
 const COMPANY = [
@@ -21,16 +22,9 @@ const COMPANY = [
 // Keep in sync with ui.CURRENCY_SYMBOLS / poPdf.js — the RFQ's currency labels the price columns.
 const CUR_SYM = { SGD: "S$", EUR: "€", USD: "US$", CNY: "CN¥", JPY: "JP¥", INR: "₹", MYR: "RM" };
 
-const fmtDate = (v) => {
-  if (!v) return "";
-  const s = String(v);
-  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
-  const d = new Date(s);
-  if (isNaN(d.getTime())) return s;
-  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
-};
-const todayStr = () => fmtDate(new Date());
+// Shared DD/MM/YYYY formatter for every document (see lib/pdfDate.js).
+const fmtDate = formatPdfDate;
+const todayStr = pdfToday;
 // RFQ ref: PR number + a supplier tag, safe for filenames (no slashes).
 const safe = (s) => String(s || "").replace(/[/\\:*?"<>|]+/g, "-").replace(/\s+/g, "_");
 const rfqRef = (g) => `RFQ-${safe(g.pr_no)}-${safe(g.supplier?.name || g.supplier_name || "TBD")}`;

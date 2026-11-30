@@ -9,6 +9,7 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { enableCjk, cjkCell } from "./pdfCjk";
+import { formatPdfDate } from "./pdfDate";
 import { hasGst, gstAmount, grossAmount, gstRatePct } from "./gst";
 
 const COMPANY = [
@@ -27,15 +28,8 @@ const OBLIGATIONS = [
   "f) Ensure that our company's Contractor Guideline are read, understood and communicated to all affected personnel.",
 ];
 
-const fmtDate = (v) => {
-  if (!v) return "";
-  const s = String(v);
-  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
-  const d = new Date(s);
-  if (isNaN(d.getTime())) return s;
-  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
-};
+// Shared DD/MM/YYYY formatter for every document (see lib/pdfDate.js).
+const fmtDate = formatPdfDate;
 const num2 = (n) => (Number(n) > 0 ? Number(n).toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "");
 // Keep in sync with ui.CURRENCY_SYMBOLS — the PO's own currency labels the price columns.
 const CUR_SYM = { SGD: "S$", EUR: "€", USD: "US$", CNY: "CN¥", JPY: "JP¥", INR: "₹", MYR: "RM" };
@@ -115,7 +109,7 @@ export async function exportPoPdf(po, opts = {}) {
     ["*Our Ref./PO No.", po.po_no || ""],
     ["*Date of Agreement", fmtDate(po.po_date)],
     ...(isStock ? [] : [["Payment Terms", "30 DAYS"]]),
-    ["Delivery Date", fmtDate(po.tracking?.shipment_eta) || po.required_date || ""],
+    ["Delivery Date", fmtDate(po.tracking?.shipment_eta) || fmtDate(po.required_date)],
   ];
   const rowH = 16, boxH = rowH * (rows.length + 1);
   doc.setDrawColor(0); doc.setLineWidth(0.7);

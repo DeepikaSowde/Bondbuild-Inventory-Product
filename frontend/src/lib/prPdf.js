@@ -9,6 +9,7 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { enableCjk, cjkCell } from "./pdfCjk";
+import { formatPdfDate } from "./pdfDate";
 
 const COMPANY = [
   "8 Jalan Kilang Barat #01-02 Singapore 159351",
@@ -16,15 +17,8 @@ const COMPANY = [
   "www.bondbuild.com.sg  ·  Reg.no. 200508891H",
 ];
 
-const fmtDate = (v) => {
-  if (!v) return "";
-  const s = String(v);
-  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
-  const d = new Date(s);
-  if (isNaN(d.getTime())) return s;
-  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
-};
+// Shared DD/MM/YYYY formatter for every document (see lib/pdfDate.js).
+const fmtDate = formatPdfDate;
 // PR No printed as a bare per-job number (JN426/PR-001 -> 001, legacy PR106 -> 106)
 // per the paper form; the Job No prints in its own field, so only the tail is shown.
 const prNumberOnly = (prNo) => String(prNo || "").split("/").pop().replace(/^PR-?/i, "").trim();
