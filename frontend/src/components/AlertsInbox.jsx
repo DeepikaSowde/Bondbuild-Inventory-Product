@@ -11,6 +11,7 @@
 // headers, PR/PO refs, body, and a read/unread state. Only the identity differs.
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../lib/api";
+import { fmtDateTime, fmtLocalDate } from "./ui";
 
 // The "sender" the in-app panels and the future email share.
 const SENDER = { name: "InventoryOpz Procurement", email: "procurement@inventoryopz" };
@@ -60,7 +61,7 @@ function timeAgo(ts) {
   const m = Math.floor(s / 60); if (m < 60) return `${m}m ago`;
   const h = Math.floor(m / 60); if (h < 24) return `${h}h ago`;
   const d = Math.floor(h / 24); if (d < 7) return `${d}d ago`;
-  return new Date(ts).toLocaleDateString();
+  return fmtLocalDate(ts); // DD/MM/YYYY
 }
 
 export default function AlertsInbox({ mode = "message", open, onClose, items = [], onChanged, user }) {
@@ -175,7 +176,7 @@ export default function AlertsInbox({ mode = "message", open, onClose, items = [
                   <div className="text-gray-500 text-xs mt-0.5">to {toLabel(selected)}</div>
                 </div>
                 <div className="text-xs text-gray-400 flex-shrink-0 text-right">
-                  {selected.created_at ? new Date(selected.created_at).toLocaleString() : ""}
+                  {selected.created_at ? fmtDateTime(selected.created_at) : ""}
                 </div>
               </div>
               {/* Refs */}
