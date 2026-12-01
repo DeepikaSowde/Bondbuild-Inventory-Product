@@ -8,6 +8,7 @@
 // This component never receives a price it isn't allowed to see.
 import { useEffect, useState } from "react";
 import { api, apiError } from "../lib/api";
+import { fmtDateTime } from "./ui";
 
 const ACTION = {
   SUBMIT:         { label: "Submitted",          cls: "bg-indigo-50 text-indigo-700 ring-indigo-200" },
@@ -39,7 +40,7 @@ const ACTION = {
   ALL_POS_CANCELLED:  { label: "All POs cancelled",  cls: "bg-red-50 text-red-700 ring-red-200" },
 };
 const act = (a) => ACTION[a] || { label: a, cls: "bg-gray-50 text-gray-700 ring-gray-200" };
-const when = (ts) => (ts ? new Date(ts).toLocaleString() : "—");
+const when = (ts) => (ts ? fmtDateTime(ts) : "—"); // DD/MM/YYYY, h:mm:ss AM/PM
 const val = (v) => (v === "" || v === null || v === undefined ? "—" : String(v));
 
 // One before → after line. Redacted price entries never carry a value.

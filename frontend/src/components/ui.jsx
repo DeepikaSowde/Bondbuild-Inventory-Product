@@ -170,3 +170,17 @@ export const fmtDate = (v) => {
   if (isNaN(d.getTime())) return s;
   return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
 };
+
+// Date + time of a timestamp in the viewer's local time: "01/12/2026, 1:35:19 PM".
+// Built by hand — toLocaleString() follows the PC/browser region, which on a US
+// setting printed History times month-first ("12/1/2026"). Values are not changed.
+export const fmtDateTime = (ts) => {
+  if (ts == null || ts === "") return "";
+  const d = ts instanceof Date ? ts : new Date(ts);
+  if (isNaN(d.getTime())) return String(ts);
+  const p = (n) => String(n).padStart(2, "0");
+  const h = d.getHours();
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}, ${h % 12 || 12}:${p(d.getMinutes())}:${p(d.getSeconds())} ${h < 12 ? "AM" : "PM"}`;
+};
+// Just the local date of a timestamp, DD/MM/YYYY.
+export const fmtLocalDate = (ts) => fmtDateTime(ts).split(",")[0];
