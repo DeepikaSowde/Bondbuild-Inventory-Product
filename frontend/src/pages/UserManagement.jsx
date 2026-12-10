@@ -894,7 +894,7 @@ function UsersModule({
                   onChange={(e) =>
                     setForm((f) => ({ ...f, email: e.target.value }))
                   }
-                  placeholder="e.g. james@bondbuild.com.sg"
+                  placeholder="e.g. james@example.com"
                   style={{
                     width: "100%",
                     boxSizing: "border-box",

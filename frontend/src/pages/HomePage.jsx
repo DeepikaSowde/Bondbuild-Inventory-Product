@@ -1,5 +1,5 @@
 // frontend/src/pages/HomePage.jsx
-// InventoryOpz — Bond Build SG | Yazhsey Technologies Pte Ltd
+// InventoryOpz — Acme Demo | Yazhsey Technologies Pte Ltd
 // Premium Redesign: Glassmorphism · Inter · Linear/Vercel/Stripe-inspired
 
 import { useState, useRef, useEffect } from "react";
@@ -406,7 +406,7 @@ export default function HomePage() {
             <Ico.layers size={18} stroke="#fff" />
           </div>
           <div>
-            <div style={{ fontSize: 9, fontWeight: 700, color: "#6366f1", letterSpacing: "0.18em", textTransform: "uppercase" }}>Bond Build SG</div>
+            <div style={{ fontSize: 9, fontWeight: 700, color: "#6366f1", letterSpacing: "0.18em", textTransform: "uppercase" }}>Acme Demo</div>
             <div style={{ fontSize: 14, fontWeight: 700, color: T.text, letterSpacing: "-0.02em", lineHeight: 1.2 }}>Inventory Management</div>
           </div>
         </div>
@@ -619,7 +619,7 @@ export default function HomePage() {
         <div style={{ textAlign: "center", marginTop: 64, display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>
           <div style={{ height: 1, flex: 1, maxWidth: 120, background: T.border }} />
           <p style={{ fontSize: 11, color: T.textDim, fontWeight: 500, letterSpacing: "0.04em" }}>
-            Bond Build SG · Inventory Management System · Powered by YazhSey Technologies
+            Acme Demo · Inventory Management System · Powered by YazhSey Technologies
           </p>
           <div style={{ height: 1, flex: 1, maxWidth: 120, background: T.border }} />
         </div>

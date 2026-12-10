@@ -1,5 +1,5 @@
 // lib/prPdf.js
-// Per-PR "Purchase Requisition Form" PDF, modelled on the Bond Building paper form.
+// Per-PR "Purchase Requisition Form" PDF, modelled on the paper form.
 // Uses jsPDF + jspdf-autotable (already in the project via ProcurementExport).
 //
 // Logo/cert images are loaded at runtime from /public:
@@ -12,9 +12,9 @@ import { enableCjk, cjkCell } from "./pdfCjk";
 import { formatPdfDate } from "./pdfDate";
 
 const COMPANY = [
-  "8 Jalan Kilang Barat #01-02 Singapore 159351",
-  "tel 65 6558 7551  ·  fax 65 6558 7556  ·  info@bondbuild.com.sg",
-  "www.bondbuild.com.sg  ·  Reg.no. 200508891H",
+  "1 Example Street, #01-01, Sample City 000000",
+  "tel 00 0000 0000  ·  fax 00 0000 0001  ·  info@example.com",
+  "www.example.com  ·  Reg.no. DEMO-0000",
 ];
 
 // Shared DD/MM/YYYY formatter for every document (see lib/pdfDate.js).
@@ -62,7 +62,7 @@ export async function exportPrPdf(pr) {
   const H = doc.internal.pageSize.getHeight();
   const M = 40;
 
-  const [logo, certs] = await Promise.all([loadImage("/bdb-logo.png"), loadImage("/bdb-certs.png"), enableCjk(doc, pr)]);
+  const [logo, certs] = await Promise.all([null, null, enableCjk(doc, pr)]);
 
   // ── Header: title + logo ──
   if (logo) {
@@ -72,9 +72,9 @@ export async function exportPrPdf(pr) {
     try { doc.addImage(logo.dataUrl, logo.fmt, W - M - lw, 8, lw, lh); } catch { /* ignore */ }
   } else {
     doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(178, 42, 30);
-    doc.text("bdb", W - M, 40, { align: "right" });
+    doc.text("abs", W - M, 40, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(110);
-    doc.text("bond building products pte ltd", W - M, 52, { align: "right" });
+    doc.text("acme building supplies pte ltd", W - M, 52, { align: "right" });
   }
   doc.setTextColor(0); doc.setFont("helvetica", "bold"); doc.setFontSize(16);
   doc.text("PURCHASE REQUISITION FORM", W / 2, 50, { align: "center" });

@@ -211,13 +211,13 @@ function wrap(title, lines, prNo, poNo, opts = {}) {
     ? `<p style="margin:0 0 12px;font-weight:700;color:#1E1B4B;font-size:14px">${escapeHtml(opts.greeting)}</p>`
     : `<h2 style="margin:0 0 12px;font-size:18px;color:#1E1B4B;font-weight:800">${title}</h2>`;
   const sign = opts.signName
-    ? `<div style="margin-top:18px;font-size:14px;color:#374151">Thank you,<br><b style="color:#1E1B4B">${escapeHtml(opts.signName)}</b><br>Bond Building Products Pte. Ltd.</div>`
+    ? `<div style="margin-top:18px;font-size:14px;color:#374151">Thank you,<br><b style="color:#1E1B4B">${escapeHtml(opts.signName)}</b><br>Acme Building Supplies Pte. Ltd.</div>`
     : "";
 
   return `
   <div style="font-family:-apple-system,Segoe UI,Arial,Helvetica,sans-serif;max-width:600px;margin:auto;background:#ffffff;border:1px solid #E6E6F0;border-radius:12px;overflow:hidden">
     <div style="background:#6366F1;padding:16px 22px">
-      <div style="color:#ffffff;font-size:16px;font-weight:800;letter-spacing:-.01em">Bond Build · Procurement</div>
+      <div style="color:#ffffff;font-size:16px;font-weight:800;letter-spacing:-.01em">Acme Demo · Procurement</div>
       <div style="color:#C7D2FE;font-size:11px;font-weight:600;margin-top:2px;text-transform:uppercase;letter-spacing:.08em">InventoryOpz</div>
     </div>
     <div style="padding:22px">
@@ -230,7 +230,7 @@ function wrap(title, lines, prNo, poNo, opts = {}) {
       ${sign}
     </div>
     <div style="background:#F7F7FB;padding:14px 22px;font-size:11px;color:#9CA3AF;border-top:1px solid #F0F0F6">
-      Automated message from InventoryOpz · Bond Building Products Pte. Ltd. Please log in to take action.
+      Automated message from InventoryOpz · Acme Building Supplies Pte. Ltd. Please log in to take action.
     </div>
   </div>`;
 }
@@ -253,7 +253,7 @@ function supplierHtml({ supplierName, projectName, location, prNo, items, purcha
   return `
   <div style="font-family:-apple-system,Segoe UI,Arial,Helvetica,sans-serif;max-width:600px;margin:auto;background:#ffffff;border:1px solid #E6E6F0;border-radius:12px;overflow:hidden">
     <div style="background:#1E3A5F;padding:18px 24px">
-      <div style="color:#ffffff;font-size:17px;font-weight:800">Bond Building Products Pte. Ltd.</div>
+      <div style="color:#ffffff;font-size:17px;font-weight:800">Acme Building Supplies Pte. Ltd.</div>
       <div style="color:#AEC3DE;font-size:11px;font-weight:600;margin-top:2px">Procurement Department</div>
     </div>
     <div style="padding:24px">
@@ -277,9 +277,9 @@ function supplierHtml({ supplierName, projectName, location, prNo, items, purcha
         </ul>
       </div>
       <p style="margin:11px 0;font-size:14px;line-height:1.65;color:#374151">A formal <b>Purchase Order</b> will be issued once our internal approval is complete. Should you have any questions, kindly reply to this email.</p>
-      <div style="margin-top:18px;font-size:14px;color:#374151">Thank you,<br><b style="color:#1E1B4B">${escapeHtml(purchaserName || "Procurement")}</b><br>Procurement · Bond Building Products Pte. Ltd.</div>
+      <div style="margin-top:18px;font-size:14px;color:#374151">Thank you,<br><b style="color:#1E1B4B">${escapeHtml(purchaserName || "Procurement")}</b><br>Procurement · Acme Building Supplies Pte. Ltd.</div>
     </div>
-    <div style="background:#F7F7FB;padding:14px 24px;font-size:11px;color:#9CA3AF;border-top:1px solid #F0F0F6">This message was sent from Bond Building Products Pte. Ltd. procurement. Please reply to this email to respond.</div>
+    <div style="background:#F7F7FB;padding:14px 24px;font-size:11px;color:#9CA3AF;border-top:1px solid #F0F0F6">This message was sent from Acme Building Supplies Pte. Ltd. procurement. Please reply to this email to respond.</div>
   </div>`;
 }
 

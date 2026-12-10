@@ -128,7 +128,7 @@ export default function Sidebar({
           </div>
           <div>
             <div className="text-xs font-bold text-indigo-400 uppercase tracking-widest">
-              Bond Build SG
+              Acme Demo
             </div>
             <div className="text-sm font-bold text-white leading-tight">
               Inventory

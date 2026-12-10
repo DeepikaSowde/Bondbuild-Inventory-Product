@@ -81,7 +81,7 @@ export default function ProcurementExport({ includePRs = true }) {
         // Subtitle / date row
         ws.mergeCells(`A2:${lastCol}2`);
         const s = ws.getCell("A2");
-        s.value = `Bond Build SG · Generated ${pdfToday()}`;
+        s.value = `Acme Demo · Generated ${pdfToday()}`;
         s.font = { size: 10, color: { argb: "FF6B7280" } };
         // row 3 left blank as spacer
 
@@ -155,7 +155,7 @@ export default function ProcurementExport({ includePRs = true }) {
       doc.text("Procurement Report", 40, 40);
       doc.setFontSize(10); doc.setFont(undefined, "normal");
       doc.setTextColor(120);
-      doc.text("Bond Build SG · InventoryOpz", 40, 56);
+      doc.text("Acme Demo · InventoryOpz", 40, 56);
       doc.text(`Generated: ${pdfToday()}`, pageW - 40, 56, { align: "right" });
       doc.setTextColor(0);
 

@@ -1,5 +1,5 @@
 // frontend/src/pages/auth/LoginPage.jsx
-// InventoryOpz — Bond Build SG | Yazhsey Technologies Pte Ltd
+// InventoryOpz — Acme Demo | Yazhsey Technologies Pte Ltd
 // Tailwind CSS v4 — No inline styles
 
 import { useState } from "react";
@@ -65,13 +65,13 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="flex items-center gap-2.5 mb-7 relative z-10">
           <img
-            src="/bdb-logo.png"
-            alt="Bond Building Products logo"
+            src="/demo-logo.svg"
+            alt="Acme Building Supplies logo"
             className="w-10 h-10 rounded-lg object-contain flex-shrink-0"
           />
           <div>
             <div className="text-xs font-black text-white tracking-wider uppercase">
-              Bond Building Products Pte Ltd
+              Acme Building Supplies Pte Ltd
             </div>
             <div className="text-[9px] text-[#3B8CFF] tracking-widest uppercase mt-0.5">
               Inventory System
@@ -219,7 +219,7 @@ export default function LoginPage() {
 
           {/* Footer */}
           <div className="mt-6 text-center text-[10px] text-gray-600">
-            Bond Building Products Pte Ltd · v2.0
+            Acme Building Supplies Pte Ltd · v2.0
           </div>
         </div>
       </div>

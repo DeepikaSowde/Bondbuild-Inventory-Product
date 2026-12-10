@@ -5,7 +5,7 @@
 // to fill in and return; the Purchaser then types the quoted prices back into the
 // system before generating the Buy PO.
 //
-// Modelled on lib/poPdf.js (same Bond Building letterhead) and the ExcelJS export
+// Modelled on lib/poPdf.js (same letterhead) and the ExcelJS export
 // pattern in pages/ProcurementExport.jsx. Logo/cert images load from /public.
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -14,9 +14,9 @@ import { formatPdfDate, pdfToday } from "./pdfDate";
 import ExcelJS from "exceljs";
 
 const COMPANY = [
-  "8 Jalan Kilang Barat #01-02 Singapore 159351",
-  "tel 65 6558 7551  ·  fax 65 6558 7556  ·  info@bondbuild.com.sg",
-  "www.bondbuild.com.sg  ·  Reg.no. 200508891H",
+  "1 Example Street, #01-01, Sample City 000000",
+  "tel 00 0000 0000  ·  fax 00 0000 0001  ·  info@example.com",
+  "www.example.com  ·  Reg.no. DEMO-0000",
 ];
 
 // Keep in sync with ui.CURRENCY_SYMBOLS / poPdf.js — the RFQ's currency labels the price columns.
@@ -70,7 +70,7 @@ export async function exportRfqPdf(group) {
   const H = doc.internal.pageSize.getHeight();
   const M = 40;
 
-  const [logo, certs] = await Promise.all([loadImage("/bdb-logo.png"), loadImage("/bdb-certs.png"), enableCjk(doc, g)]);
+  const [logo, certs] = await Promise.all([null, null, enableCjk(doc, g)]);
 
   // ── Logo (top-right) ──
   if (logo) {
@@ -78,9 +78,9 @@ export async function exportRfqPdf(group) {
     try { doc.addImage(logo.dataUrl, logo.fmt, W - M - logo.w * scale, 20, logo.w * scale, logo.h * scale); } catch { /* ignore */ }
   } else {
     doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.setTextColor(178, 42, 30);
-    doc.text("bdb", W - M, 36, { align: "right" });
+    doc.text("abs", W - M, 36, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(110);
-    doc.text("bond building products pte ltd", W - M, 48, { align: "right" });
+    doc.text("acme building supplies pte ltd", W - M, 48, { align: "right" });
     doc.setTextColor(0);
   }
 
@@ -259,7 +259,7 @@ export async function exportRfqExcel(group) {
   ws.getRow(1).height = 24;
 
   ws.mergeCells(`A2:${lastCol}2`);
-  ws.getCell("A2").value = "Bond Building Products Pte Ltd · 8 Jalan Kilang Barat #01-02 Singapore 159351";
+  ws.getCell("A2").value = "Acme Building Supplies Pte Ltd · 1 Example Street, #01-01, Sample City 000000";
   ws.getCell("A2").font = { size: 10, color: { argb: muted } };
 
   // Meta block

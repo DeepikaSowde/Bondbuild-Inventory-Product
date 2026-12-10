@@ -669,7 +669,7 @@ export default function StockPage() {
     setExporting(true);
     try {
       const wb = new ExcelJS.Workbook();
-      wb.creator = "Bond Build SG";
+      wb.creator = "Acme Demo";
       wb.created = new Date();
 
       // ── Column layout (price / value columns depend on permissions) ──
@@ -712,7 +712,7 @@ export default function StockPage() {
       // ── Row 1: Title ──
       const _t = new Date();
       const today = `${String(_t.getDate()).padStart(2, "0")}/${String(_t.getMonth() + 1).padStart(2, "0")}/${_t.getFullYear()}`;
-      const titleRow = ws.addRow([`Bond Build SG  |  Factory Stock Report  |  Exported: ${today}`]);
+      const titleRow = ws.addRow([`Acme Demo  |  Factory Stock Report  |  Exported: ${today}`]);
       titleRow.height = 34;
       ws.mergeCells(1, 1, 1, totalCols);
       const t1 = ws.getCell(1, 1);
@@ -819,7 +819,7 @@ export default function StockPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `BondBuildSG_FactoryStock_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.download = `AcmeDemo_FactoryStock_${new Date().toISOString().slice(0, 10)}.xlsx`;
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {

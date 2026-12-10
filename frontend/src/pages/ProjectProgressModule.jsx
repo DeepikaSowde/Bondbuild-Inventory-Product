@@ -2042,7 +2042,7 @@ export default function ProjectProgressModule() {
     setExporting(true);
     try {
       const wb = new ExcelJS.Workbook();
-      wb.creator = "Bond Build SG";
+      wb.creator = "Acme Demo";
       wb.created = new Date();
 
       const ws = wb.addWorksheet("Project Report", {
@@ -2090,7 +2090,7 @@ export default function ProjectProgressModule() {
       // ── Row 1: Title ──
       const _t = new Date();
       const today = `${String(_t.getDate()).padStart(2, "0")}/${String(_t.getMonth() + 1).padStart(2, "0")}/${_t.getFullYear()}`;
-      const titleRow = ws.addRow([`Bond Build SG  |  Project Management Report  |  Exported: ${today}`]);
+      const titleRow = ws.addRow([`Acme Demo  |  Project Management Report  |  Exported: ${today}`]);
       titleRow.height = 34;
       ws.mergeCells(1, 1, 1, totalCols);
       const t1 = ws.getCell(1, 1);
@@ -2284,7 +2284,7 @@ export default function ProjectProgressModule() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `BondBuildSG_ProjectReport_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.download = `AcmeDemo_ProjectReport_${new Date().toISOString().slice(0, 10)}.xlsx`;
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {

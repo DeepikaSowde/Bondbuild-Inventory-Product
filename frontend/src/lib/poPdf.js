@@ -1,5 +1,5 @@
 // lib/poPdf.js
-// Per-PO "Purchase Order" PDF, modelled on the Bond Building paper form.
+// Per-PO "Purchase Order" PDF, modelled on the paper form.
 //   • BUY   PO → full supplier form + supplier's obligations block
 //   • STOCK PO → simplified (source location instead of supplier, no obligations)
 // Prices (Rate / Price / TOTAL) are shown only when opts.showPrice is true
@@ -13,9 +13,9 @@ import { formatPdfDate } from "./pdfDate";
 import { hasGst, gstAmount, grossAmount, gstRatePct } from "./gst";
 
 const COMPANY = [
-  "8 Jalan Kilang Barat #01-02 Singapore 159351",
-  "tel 65 6558 7551  ·  fax 65 6558 7556  ·  info@bondbuild.com.sg",
-  "www.bondbuild.com.sg  ·  Reg.no. 200508891H",
+  "1 Example Street, #01-01, Sample City 000000",
+  "tel 00 0000 0000  ·  fax 00 0000 0001  ·  info@example.com",
+  "www.example.com  ·  Reg.no. DEMO-0000",
 ];
 
 const OBLIGATIONS = [
@@ -71,7 +71,7 @@ export async function exportPoPdf(po, opts = {}) {
   const H = doc.internal.pageSize.getHeight();
   const M = 40;
 
-  const [logo, certs] = await Promise.all([loadImage("/bdb-logo.png"), loadImage("/bdb-certs.png"), enableCjk(doc, po)]);
+  const [logo, certs] = await Promise.all([null, null, enableCjk(doc, po)]);
 
   // ── Logo (top-right) ──
   if (logo) {
@@ -79,9 +79,9 @@ export async function exportPoPdf(po, opts = {}) {
     try { doc.addImage(logo.dataUrl, logo.fmt, W - M - logo.w * scale, 20, logo.w * scale, logo.h * scale); } catch { /* ignore */ }
   } else {
     doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.setTextColor(178, 42, 30);
-    doc.text("bdb", W - M, 36, { align: "right" });
+    doc.text("abs", W - M, 36, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(110);
-    doc.text("bond building products pte ltd", W - M, 48, { align: "right" });
+    doc.text("acme building supplies pte ltd", W - M, 48, { align: "right" });
     doc.setTextColor(0);
   }
 
@@ -273,7 +273,7 @@ export async function exportPoPdf(po, opts = {}) {
   doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(0);
   doc.text("for and on behalf of the Purchaser", sx, y);
   doc.setFont("helvetica", "bold");
-  doc.text("BOND BUILDING PRODUCTS PTE. LTD.", sx, y + 13);
+  doc.text("ACME BUILDING SUPPLIES PTE. LTD.", sx, y + 13);
   doc.setFont("helvetica", "normal");
   doc.text(String(po.prepared_by || ""), sx, y + 44);
   doc.setLineWidth(0.6); doc.line(sx, y + 48, W - M, y + 48);
